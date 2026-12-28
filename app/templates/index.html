@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新豆瓣 · 影音书评分与兴趣社区（课程演示）</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandBtn">新豆瓣<span class="brand-sub">课程演示版</span></div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-tab="works">作品</button>
+        <button class="nav-btn" data-tab="rankings">榜单</button>
+        <button class="nav-btn" data-tab="lists">片单</button>
+        <button class="nav-btn" data-tab="feed">动态</button>
+        <button class="nav-btn" data-tab="me">我的</button>
+      </nav>
+      <div class="auth-area" id="authArea"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 作品浏览 / 检索 / 详情 -->
+    <section class="tab-panel active" id="tab-works">
+      <div id="worksListView">
+        <div class="page-head">
+          <div>
+            <h1>发现作品</h1>
+            <p class="muted">示例数据来自豆瓣 Top250 公开数据，支持按名称搜索、按标签筛选。</p>
+          </div>
+        </div>
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="输入作品名称关键词，例如：肖申克">
+          <button class="btn primary" id="searchBtn">搜索</button>
+          <button class="btn ghost" id="clearSearchBtn">清空</button>
+        </div>
+        <div class="tag-bar" id="tagBar"></div>
+        <div class="result-meta" id="worksMeta"></div>
+        <div class="work-grid" id="worksGrid"></div>
+      </div>
+
+      <div id="workDetailView" class="hidden">
+        <button class="btn ghost" id="backToWorksBtn">← 返回作品列表</button>
+        <div id="workDetail"></div>
+      </div>
+    </section>
+
+    <!-- 榜单 -->
+    <section class="tab-panel" id="tab-rankings">
+      <div class="page-head">
+        <div>
+          <h1>高分榜单</h1>
+          <p class="muted">按站内平均分从高到低排序，平均分和评分人数由 PostgreSQL 触发器实时维护。</p>
+        </div>
+      </div>
+      <div class="list-card" id="rankingsList"></div>
+    </section>
+
+    <!-- 片单 -->
+    <section class="tab-panel" id="tab-lists">
+      <div id="listsListView">
+        <div class="page-head">
+          <div>
+            <h1>片单 / 书单</h1>
+            <p class="muted">每个用户都可以创建自己的片单，把喜欢的作品收进来并写上推荐语。</p>
+          </div>
+        </div>
+        <div id="createListBox" class="panel hidden">
+          <h3>创建片单</h3>
+          <div class="form-row">
+            <input id="newListTitle" type="text" maxlength="100" placeholder="片单名称">
+            <input id="newListDesc" type="text" maxlength="1000" placeholder="片单简介（可选）">
+            <button class="btn primary" id="createListBtn">创建</button>
+          </div>
+        </div>
+        <div class="list-grid" id="listsGrid"></div>
+      </div>
+      <div id="listDetailView" class="hidden">
+        <button class="btn ghost" id="backToListsBtn">← 返回片单列表</button>
+        <div id="listDetail"></div>
+      </div>
+    </section>
+
+    <!-- 关注动态 -->
+    <section class="tab-panel" id="tab-feed">
+      <div class="page-head">
+        <div>
+          <h1>关注动态</h1>
+          <p class="muted">这里显示你关注的用户最近发表的评分和短评。</p>
+        </div>
+        <button class="btn ghost" id="refreshFeedBtn">刷新</button>
+      </div>
+      <div id="feedList"></div>
+    </section>
+
+    <!-- 个人中心 -->
+    <section class="tab-panel" id="tab-me">
+      <div id="meContent"></div>
+    </section>
+  </main>
+
+  <!-- 登录 / 注册弹窗 -->
+  <div class="modal-mask hidden" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="loginTabBtn">登录</button>
+          <button class="modal-tab" id="registerTabBtn">注册</button>
+        </div>
+        <button class="icon-btn" id="closeAuthModal">×</button>
+      </div>
+      <div id="loginFormWrap">
+        <label>用户名</label>
+        <input id="loginUsername" type="text" placeholder="用户名">
+        <label>密码</label>
+        <input id="loginPassword" type="password" placeholder="密码">
+        <button class="btn primary block" id="loginSubmitBtn">登录</button>
+        <p class="muted small">演示账号：demo1 / demo123456，demo2 / demo123456</p>
+      </div>
+      <div id="registerFormWrap" class="hidden">
+        <label>用户名</label>
+        <input id="registerUsername" type="text" placeholder="3~20 位字母、数字或下划线">
+        <label>昵称</label>
+        <input id="registerNickname" type="text" placeholder="显示昵称">
+        <label>密码</label>
+        <input id="registerPassword" type="password" placeholder="至少 6 位">
+        <button class="btn primary block" id="registerSubmitBtn">注册并登录</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
